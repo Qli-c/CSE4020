@@ -1,5 +1,6 @@
 import glfw
 from OpenGL.GL import *
+from OpenGL.GLU import *
 import numpy as np
 
 def render(T):
@@ -26,18 +27,28 @@ def main():
     if not glfw.init():
          return
     # Create a windowed mode window and its OpenGL context
-    window = glfw.create_window(480,480,"2021039861-2-2", None,None)
+    window = glfw.create_window(480,480,"2021039861-3-1", None,None)
     if not window:
         glfw.terminate()
         return
     # Make the window's context current
     glfw.make_context_current(window)
+
+    glfw.swap_interval(1)
+
     # Loop until the user closes the window
     while not glfw.window_should_close(window):
         # Poll events
         glfw.poll_events()
         # Render here, e.g. using pyOpenGL
-        render()
+
+        t = glfw.get_time()
+
+        R = np.array([[np.cos(t), -np.sin(t), 0],
+                      [np.sin(t), np.cos(t), 0],
+                      [0,0,1]])
+
+        render(R)
         # Swap front and back buffers
         glfw.swap_buffers(window)
 
