@@ -44,11 +44,15 @@ def main():
 
         t = glfw.get_time()
 
+        T = np.array([[1,0,0.3],
+                      [0,1,0.3],
+                      [0,0,1.3]])
+
         R = np.array([[np.cos(t), -np.sin(t), 0],
                       [np.sin(t), np.cos(t), 0],
                       [0,0,1]])
 
-        render(R)
+        render(R@T)
         # Swap front and back buffers
         glfw.swap_buffers(window)
 
